@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>Phinis | Smart Shopping Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#">
+        <img src="assets/Phinis_Logo_Icon.png" alt="Phinis shopping cart logo" />
+        <span>Phinis</span>
+      </a>
+
+      <label class="header-search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search products" />
+      </label>
+
+      <div class="header-actions">
+        <button class="icon-button" id="watchlistButton" aria-label="Open watchlist">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M6 7.5 8 3h8l2 4.5"></path>
+            <path d="M4 7h16v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"></path>
+            <path d="M9 11h6"></path>
+          </svg>
+          <span class="count-badge" id="watchlistCount">0</span>
+        </button>
+        <button class="icon-button" id="cartButton" aria-label="Open cart">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M3 4h2l2 11h11l2-8H6"></path>
+            <circle cx="9" cy="20" r="1"></circle>
+            <circle cx="17" cy="20" r="1"></circle>
+          </svg>
+          <span class="count-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Smart shopping assistant</p>
+        <h1>Stop overpaying.</h1>
+        <p class="hero-subtitle">
+          Compare stores, collect coupons, and catch price drops in one place.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#products">Shop deals</a>
+          <button class="secondary-button" id="showWatchlist">View watchlist</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="assets/products/headphones.png" alt="Headphones with a price comparison badge" />
+        <div class="hero-price-card">
+          <span>Lowest final price</span>
+          <strong>$64.99</strong>
+          <small>was $89.99</small>
+        </div>
+      </div>
+    </section>
+
+    <main class="shop" id="products">
+      <div class="shop-toolbar">
+        <div class="category-chips" id="categoryChips"></div>
+        <label class="sort-control">
+          <span>Sort</span>
+          <select id="sortSelect">
+            <option value="savings">Most saved</option>
+            <option value="low">Price low to high</option>
+            <option value="high">Price high to low</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </main>
+
+    <aside class="drawer" id="watchlistDrawer" aria-hidden="true">
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <h2>Watchlist</h2>
+          <button class="close-button" data-close="watchlistDrawer" aria-label="Close watchlist">×</button>
+        </div>
+        <div class="drawer-actions">
+          <button class="secondary-button compact" id="simulateDrop">Check price drops</button>
+        </div>
+        <div class="drawer-body" id="watchlistBody"></div>
+      </div>
+    </aside>
+
+    <aside class="drawer" id="cartDrawer" aria-hidden="true">
+      <div class="drawer-panel">
+        <div class="drawer-header">
+          <h2>Cart</h2>
+          <button class="close-button" data-close="cartDrawer" aria-label="Close cart">×</button>
+        </div>
+        <div class="drawer-body" id="cartBody"></div>
+        <div class="cart-footer" id="cartFooter"></div>
+      </div>
+    </aside>
+
+    <div class="drawer-overlay" id="drawerOverlay"></div>
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
